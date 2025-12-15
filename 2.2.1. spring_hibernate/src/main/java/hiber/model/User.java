@@ -19,6 +19,11 @@ public class User {
    @Column(name = "email")
    private String email;
 
+   @OneToOne
+   @JoinColumn(name = "car_id")
+   private Car userCar;
+
+
    public User() {}
    
    public User(String firstName, String lastName, String email) {
@@ -58,4 +63,23 @@ public class User {
    public void setEmail(String email) {
       this.email = email;
    }
+
+    public Car getUserCar() {
+        return userCar;
+    }
+
+    public void setUserCar(Car userCar) {
+        this.userCar = userCar;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + email + '\'' +
+                ", userCar=" + userCar +
+                '}';
+    }
 }
